@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dill Bros Land Surveying">
+  <polygon points="6,2 62,2 62,58 58,62 2,62 2,6" fill="#0A0C0E"/>
+  <path d="M32 8v48M8 32h48" stroke="#C87A2B" stroke-width="1.4"/>
+  <rect x="22" y="22" width="20" height="20" fill="none" stroke="#EFEAE0" stroke-width="1.4"/>
+  <rect x="29" y="29" width="6" height="6" fill="#C87A2B"/>
+</svg>
