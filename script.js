@@ -41,7 +41,6 @@
     if (!surveyTypeSelect || !otherSurveyWrap || !otherSurveyInput) return;
     const isOther = surveyTypeSelect.value === "Other";
     otherSurveyWrap.hidden = !isOther;
-    otherSurveyInput.required = isOther;
     if (!isOther) {
       otherSurveyInput.value = "";
       otherSurveyInput.classList.remove("is-invalid");
