@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dill Bros Land Surveying">
-  <polygon points="6,2 62,2 62,58 58,62 2,62 2,6" fill="#0A0C0E"/>
-  <path d="M32 8v48M8 32h48" stroke="#C87A2B" stroke-width="1.4"/>
-  <rect x="22" y="22" width="20" height="20" fill="none" stroke="#EFEAE0" stroke-width="1.4"/>
-  <rect x="29" y="29" width="6" height="6" fill="#C87A2B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#080b0f"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#e09b3d" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="11" fill="none" stroke="#f2f0eb" stroke-width="1.5" stroke-opacity="0.7"/>
+  <path d="M32 5v14M32 45v14M5 32h14M45 32h14" stroke="#e09b3d" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3.2" fill="#e09b3d"/>
 </svg>

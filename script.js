@@ -1,27 +1,19 @@
-(function () {
-  const navToggle = document.querySelector(".nav-toggle");
-  const siteNav = document.querySelector("#site-nav");
-
-  function setNav(open) {
-    if (!navToggle || !siteNav) return;
-    siteNav.classList.toggle("is-open", open);
-    navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  }
-
-  if (navToggle && siteNav) {
-    navToggle.addEventListener("click", function () {
-      setNav(!siteNav.classList.contains("is-open"));
+(() => {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
     });
-
-    siteNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        setNav(false);
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
       });
     });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setNav(false);
-    });
   }
+
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
