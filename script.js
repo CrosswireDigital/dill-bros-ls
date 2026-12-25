@@ -33,6 +33,27 @@
   const statusEl = document.getElementById("form-status");
   const submitBtn = document.getElementById("survey-submit");
   const subjectInput = document.getElementById("form-subject");
+  const surveyTypeSelect = document.getElementById("survey-type");
+  const otherSurveyWrap = document.getElementById("other-survey-wrap");
+  const otherSurveyInput = document.getElementById("other-survey-type");
+
+  const syncOtherSurvey = (shouldFocus) => {
+    if (!surveyTypeSelect || !otherSurveyWrap || !otherSurveyInput) return;
+    const isOther = surveyTypeSelect.value === "Other";
+    otherSurveyWrap.hidden = !isOther;
+    otherSurveyInput.required = isOther;
+    if (!isOther) {
+      otherSurveyInput.value = "";
+      otherSurveyInput.classList.remove("is-invalid");
+    } else if (shouldFocus) {
+      otherSurveyInput.focus();
+    }
+  };
+
+  if (surveyTypeSelect) {
+    surveyTypeSelect.addEventListener("change", () => syncOtherSurvey(true));
+    syncOtherSurvey(false);
+  }
 
   if (form && statusEl && submitBtn) {
     const showStatus = (type, badge, message) => {
@@ -100,6 +121,7 @@
         form.reset();
         const stateInput = document.getElementById("state");
         if (stateInput) stateInput.value = "MO";
+        syncOtherSurvey(false);
         showStatus(
           "success",
           "RECEIVED",
