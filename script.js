@@ -28,7 +28,7 @@
     });
   });
 
-  // Survey Request AJAX submission via FormSubmit
+  // Survey Request AJAX submission via Web3Forms
   const form = document.getElementById("survey-form");
   const statusEl = document.getElementById("form-status");
   const submitBtn = document.getElementById("survey-submit");
@@ -106,7 +106,7 @@
 
       try {
         const data = new FormData(form);
-        const res = await fetch("https://formsubmit.co/ajax/info@dillbrosls.com", {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { Accept: "application/json" },
           body: data,
