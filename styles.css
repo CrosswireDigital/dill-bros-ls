@@ -538,6 +538,15 @@ h3 {
   color: var(--text-soft);
 }
 
+/* Craft photos: monument photo shrunk to ~72% width, compass photo below it */
+.craft-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 72%;
+  margin-inline: auto;
+}
+
 .pillars {
   list-style: none;
   margin: 0;
