@@ -368,21 +368,113 @@
       </div>
 
       <div class="wrap">
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <p class="section-code">SEC. 05 // GET ON THE SCHEDULE</p>
+        <div class="contact-panel contact-panel-form">
+          <div class="contact-intro">
+            <p class="section-code">SEC. 05 // REQUEST A SURVEY</p>
             <h2 id="contact-title">Ready to run the line?</h2>
-            <p>
-              Direct contact details and online project booking are coming soon. Check back shortly to put your Missouri tract on the schedule &mdash; boundary surveys, acreage, lakefront lots, and GLO corner work done right.
+            <p class="contact-lead">
+              Give us the property address, county, and what you need staked. We&rsquo;ll pull the initial records, check the section, and get back to you with next steps.
             </p>
+            <ul class="contact-highlights" aria-label="What happens next">
+              <li><span class="status-dot" aria-hidden="true"></span><span>Goes straight to our field &amp; research desk</span></li>
+              <li><span class="status-dot" aria-hidden="true"></span><span>Deeds, plats &amp; GLO corners checked upfront</span></li>
+              <li><span class="status-dot" aria-hidden="true"></span><span>Serving Central Missouri &amp; outlying regions</span></li>
+            </ul>
           </div>
-          <div class="contact-status">
-            <div class="booking-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Direct Contact &amp; Project Booking &mdash; Coming Soon</span>
+
+          <form
+            class="survey-form"
+            id="survey-form"
+            action="https://formsubmit.co/info@dillbrosls.com"
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="_subject" id="form-subject" value="[Dill Bros Website] Survey Request">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="source" value="www.dillbrosls.com">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="full-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="full-name" name="Full Name" type="text" required autocomplete="name" placeholder="Jane Doe">
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="Email" type="email" required autocomplete="email" placeholder="you@example.com">
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                <input id="phone" name="Phone" type="tel" required autocomplete="tel" placeholder="(573) 555-0199">
+              </div>
+
+              <div class="field">
+                <label for="survey-type">Survey Type <span class="req" aria-hidden="true">*</span></label>
+                <select id="survey-type" name="Survey Type" required>
+                  <option value="Boundary / Property Line Survey">Boundary / Property Line Survey</option>
+                  <option value="Rural Tract / Farm / Timber">Rural Tract / Farm / Timber</option>
+                  <option value="GLO Section & Corner Recovery">GLO Section &amp; Corner Recovery</option>
+                  <option value="Tract Split / Subdivision">Tract Split / Subdivision</option>
+                  <option value="Lakefront / Lot Survey">Lakefront / Lot Survey</option>
+                  <option value="Construction / Build Staking">Construction / Build Staking</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="property-address">Property / Site Street Address <span class="req" aria-hidden="true">*</span></label>
+                <input id="property-address" name="Property Address" type="text" required autocomplete="street-address" placeholder="12345 Ridge Road (or nearest road &amp; directions)">
+              </div>
+
+              <div class="field-row-3 field-full">
+                <div class="field">
+                  <label for="city">City <span class="req" aria-hidden="true">*</span></label>
+                  <input id="city" name="City" type="text" required autocomplete="address-level2" placeholder="Warsaw">
+                </div>
+                <div class="field">
+                  <label for="state">State <span class="req" aria-hidden="true">*</span></label>
+                  <input id="state" name="State" type="text" required autocomplete="address-level1" value="MO" maxlength="2">
+                </div>
+                <div class="field">
+                  <label for="zip">ZIP <span class="req" aria-hidden="true">*</span></label>
+                  <input id="zip" name="ZIP" type="text" required autocomplete="postal-code" inputmode="numeric" placeholder="65355">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="county">County <span class="req" aria-hidden="true">*</span></label>
+                <input id="county" name="County" type="text" required placeholder="Benton, Morgan, Camden...">
+              </div>
+
+              <div class="field">
+                <label for="parcel-trs">Parcel ID or Township/Range/Sec <span class="opt">(optional)</span></label>
+                <input id="parcel-trs" name="Parcel / TRS" type="text" placeholder="If known, e.g. T42N R22W Sec 11">
+              </div>
+
+              <div class="field field-full">
+                <label for="mailing-address">Mailing Address <span class="opt">(optional)</span></label>
+                <input id="mailing-address" name="Mailing Address" type="text" placeholder="Only if different from property address">
+              </div>
+
+              <div class="field field-full">
+                <label for="project-details">Project Details / Notes</label>
+                <textarea id="project-details" name="Project Details" rows="4" placeholder="Approximate acreage, timeline, fence/sale/build details, or anything else we should know..."></textarea>
+              </div>
             </div>
-            <p class="contact-meta">Serving Missouri &bull; Primarily Central Missouri &amp; Outlying Regions</p>
-          </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary btn-submit" type="submit" id="survey-submit">
+                <span>Submit Survey Request</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="form-note">Fields marked <span class="req">*</span> are required.</p>
+            </div>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
         </div>
       </div>
     </section>
