@@ -519,6 +519,9 @@ h3 {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+.compass-frame img {
+  aspect-ratio: 1488 / 1600;
+}
 .monument-frame figcaption {
   padding: 16px 20px;
   display: flex;
